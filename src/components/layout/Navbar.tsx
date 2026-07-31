@@ -1,8 +1,214 @@
+import { motion } from "framer-motion";
+
+import {
+  ShoppingCart,
+  User,
+  Package,
+  LogOut,
+  ChevronDown,
+} from "lucide-react"; import { useAppSelector } from "@/redux/hooks";
+import { Button } from "@/components/ui/button";
+
+import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import Container from "./Container";
+import { useAuth } from "@/features/products/hooks/useAuth";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+  DropdownMenuLabel,
+  DropdownMenuGroup,
+} from "@/components/ui/dropdown-menu"; import logo from "@/assets/images/Aruvi_logo.png";
+
 const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
+
+  const cartItems = useAppSelector((state) => state.cart.items);
+  const { logout, isAuthenticated } = useAuth();
+
+  const loggedIn = isAuthenticated();
+
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const navItems = [
+    { label: "Home", path: "/" },
+    { label: "Products", path: "/shop" },
+  ];
+
   return (
-    <nav className="bg-green-700 text-white px-6 py-4">
-      <h1 className="text-2xl font-bold">Aruvi Organics</h1>
-    </nav>
+    <motion.header
+      initial={{ y: -70 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6 }}
+      className={`sticky top-0 z-50 transition-all duration-300 ${scrolled
+        ? "border-b border-gray-200 bg-white/80 shadow-md backdrop-blur-lg"
+        : "bg-transparent"
+        }`}
+    >
+      <Container>
+        <div className="flex h-20 items-center justify-between">
+          {/* Logo */}
+          <NavLink
+            to="/"
+            className="flex items-center gap-2 transition-transform duration-300 hover:scale-105"
+          >
+            <div className="flex items-center gap-3">
+              <motion.img
+                alt="Aruvi Organics Logo"
+                src={logo}
+
+                animate={{
+                  scale: [1, 1.05, 1]
+                }}
+
+                transition={{
+                  repeat: Infinity,
+                  duration: 3
+                }}
+
+                className="h-14"
+              />
+              <span className="text-2xl font-bold tracking-tight text-green-700">
+                Aruvi Organics
+              </span>
+            </div>
+          </NavLink>
+
+          {/* Desktop Navigation */}
+          <div className="hidden items-center gap-8 md:flex">
+            <nav className="flex items-center gap-8">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  className={({ isActive }) =>
+                    `relative text-sm font-medium transition-colors duration-300 ${isActive
+                      ? "text-green-700"
+                      : "text-gray-700 hover:text-green-700"
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {item.label}
+
+                      {isActive && (
+                        <motion.span
+                          layoutId="navbar-indicator"
+                          className="absolute -bottom-2 left-0 h-0.5 w-full rounded-full bg-green-700"
+                        />
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+
+            {/* Cart */}
+
+            {isAuthenticated() && (
+              <NavLink
+                to="/cart"
+                className="relative rounded-full p-2 hover:bg-green-50"
+              >
+                <ShoppingCart className="h-6 w-6 text-green-700" />
+
+                {cartCount > 0 && (
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white"
+                  >
+                    {cartCount}
+                  </motion.span>
+                )}
+              </NavLink>
+            )}
+
+            {loggedIn ? (
+
+              <DropdownMenu>
+
+                <DropdownMenuTrigger >
+
+                  <Button
+                    variant="ghost"
+                    className="rounded-full border border-gray-200 px-4 hover:bg-green-50 hover:text-green-700"
+                  >
+                    <User className="h-5 w-5" />
+
+                    <span>Account</span>
+
+                    <ChevronDown className="h-4 w-4" />
+                  </Button>
+
+                </DropdownMenuTrigger>
+
+                <DropdownMenuContent
+                  align="end"
+                  className="w-60 rounded-2xl border border-green-100 p-2 shadow-xl"
+                >
+
+                  <DropdownMenuItem >
+
+                    <NavLink
+                      to="/orders"
+                      className="flex w-full items-center gap-2"
+                    >
+                      <Package className="h-4 w-4" />
+
+                      My Orders
+
+                    </NavLink>
+
+                  </DropdownMenuItem>
+
+                  <DropdownMenuSeparator />
+
+                  <DropdownMenuItem
+                    onClick={logout}
+                    className="cursor-pointer text-red-600"
+                  >
+
+                    <LogOut className="mr-2 h-4 w-4" />
+
+                    Logout
+
+                  </DropdownMenuItem>
+
+                </DropdownMenuContent>
+
+              </DropdownMenu>
+
+            ) : (
+
+              <NavLink to="/login">
+                <Button>
+                  Login / Register
+                </Button>
+              </NavLink>
+
+            )}
+          </div>
+        </div>
+      </Container>
+    </motion.header>
   );
 };
 

@@ -1,10 +1,30 @@
 :root {
-  --primary: #2E7D32;
-  --primary-dark: #1B5E20;
-  --secondary: #F9F6EF;
-  --accent: #D4A017;
-  --text: #1F2937;
-  --text-light: #6B7280;
-  --border: #E5E7EB;
-  --background: #FFFFFF;
+  /* Brand Colors */
+  --primary: #2e7d32;
+  --primary-light: #4caf50;
+  --primary-dark: #1b5e20;
+
+  --secondary: #d4a017;
+
+  --background: #fcfcf9;
+  --surface: #ffffff;
+
+  --text: #1f2937;
+  --text-light: #6b7280;
+
+  --border: #e5e7eb;
+
+  --success: #16a34a;
+  --danger: #dc2626;
+
+  /* Radius */
+  --radius: 20px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
+  --shadow-lg: 0 20px 45px rgba(0,0,0,0.12);
+
+  /* Transition */
+  --transition: all .3s ease;
 }

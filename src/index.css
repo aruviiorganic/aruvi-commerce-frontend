@@ -136,3 +136,20 @@ body {
     @apply font-sans;
   }
 }
+
+:root {
+  --brand-green: #2e7d32;
+  --brand-green-light: #e8f5e9;
+
+  --brand-gold: #d4a017;
+
+  --brand-bg: #fafaf7;
+
+  --brand-border: #e6e6e6;
+
+  --brand-text: #222222;
+
+  --brand-muted: #6b7280;
+
+  --brand-danger: #dc2626;
+}
