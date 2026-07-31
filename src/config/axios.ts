@@ -1,5 +1,5 @@
-import { startLoading, stopLoading } from "@/redux/slices/loadingSlice";
-import { store } from "@/redux/store/store";
+// import { startLoading, stopLoading } from "@/redux/slices/loadingSlice";
+// import { store } from "@/redux/store/store";
 import axios from "axios";
 
 const api = axios.create({

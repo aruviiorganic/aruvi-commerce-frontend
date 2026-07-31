@@ -6,71 +6,74 @@ import CartItem from "@/features/cart/components/CartItem";
 import CartSummary from "@/features/cart/components/CartSummary";
 
 const Cart = () => {
-  const {
-    cart,
-    fetchCart,
-    updateQuantity,
-    removeFromCart,
-  } = useCart();
+    const {
+        cart,
+        fetchCart,
+        updateQuantity,
+        removeFromCart,
+    } = useCart();
 
-useEffect(() => {
-  fetchCart();
-}, [fetchCart]);
+    useEffect(() => {
+        fetchCart();
+    }, [fetchCart]);
 
-  if (cart.loading) {
-    return <CartSkeleton />;
-  }
+    if (cart.loading) {
+        return <CartSkeleton />;
+    }
 
-  if (!cart.items.length) {
-    return <EmptyCart />;
-  }
+    if (!cart.items.length) {
+        return <EmptyCart />;
+    }
 
-return (
-  <div className="container mx-auto px-4 py-10">
-    <button
-      onClick={() => window.history.back()}
-      className="mb-6 text-sm font-medium text-green-700 hover:underline"
-    >
-      ← Continue Shopping
-    </button>
+    return (
+        <div className="container mx-auto px-4 py-10">
+            <button
+                onClick={() => window.history.back()}
+                className="mb-6 text-sm font-medium text-green-700 hover:underline"
+            >
+                ← Continue Shopping
+            </button>
 
-    <h1 className="text-4xl font-bold text-gray-900">
-      Shopping Cart
-    </h1>
+            <h1 className="text-4xl font-bold text-gray-900">
+                Shopping Cart
+            </h1>
 
-    <p className="mt-2 text-gray-500">
-      {cart.items.length} item{cart.items.length > 1 ? "s" : ""} selected for your family
-    </p>
+            <p className="mt-2 text-gray-500">
+                {cart.items.length} item{cart.items.length > 1 ? "s" : ""} selected for your family
+            </p>
 
-    <div className="mt-10 grid gap-10 lg:grid-cols-3">
-      <div className="space-y-6 lg:col-span-2">
-        {cart.items.map((item) => (
-          <CartItem
-            key={item.productId}
-            item={item}
-            onIncrease={() =>
-              updateQuantity(item.productId, item.quantity + 1)
-            }
-            onDecrease={() => {
-              if (item.quantity === 1) {
-                removeFromCart(item.productId);
-              } else {
-                updateQuantity(item.productId, item.quantity - 1);
-              }
-            }}
-            onRemove={() =>
-              removeFromCart(item.productId)
-            }
-          />
-        ))}
-      </div>
+            <div className="mt-10 grid gap-10 lg:grid-cols-3">
+                <div className="space-y-6 lg:col-span-2">
+                    {cart.items.map((item) => (
+                        <CartItem
+                            key={item.productId}
+                            item={item}
+                            onIncrease={() =>
+                                updateQuantity(item.productId, item.quantity + 1)
+                            }
+                            onDecrease={() => {
+                                if (item.quantity === 1) {
+                                    removeFromCart(item.productId);
+                                } else {
+                                    updateQuantity(item.productId, item.quantity - 1);
+                                }
+                            }}
+                            onRemove={() =>
+                                removeFromCart(item.productId)
+                            }
+                        />
+                    ))}
+                </div>
 
-      <CartSummary
-        total={cart.grandTotal}
-      />
-    </div>
-  </div>
-);
+                <CartSummary
+                    total={cart.grandTotal}
+                    itemCount={cart.items.length}
+                    loading={false}
+                    onCheckout={() => { }}
+                />
+            </div>
+        </div>
+    );
 };
 
 export default Cart;

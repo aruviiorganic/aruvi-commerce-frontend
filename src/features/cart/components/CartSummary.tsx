@@ -3,11 +3,14 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/features/products/hooks/useCart";
 
 interface OrderSummaryProps {
+    total: number;
+    itemCount: number;
   onCheckout: () => void;
   loading: boolean;
 }
 
 const CartSummary = ({
+    total,
   onCheckout,
   loading,
 }: OrderSummaryProps) => {
@@ -27,7 +30,7 @@ const CartSummary = ({
 
         <div className="flex justify-between">
           <span>Subtotal</span>
-          <span>₹{cart.grandTotal}</span>
+          <span>₹{total}</span>
         </div>
 
         <div className="flex justify-between">
@@ -46,7 +49,7 @@ const CartSummary = ({
 
         <div className="flex justify-between text-xl font-bold">
           <span>Total</span>
-          <span>₹{cart.grandTotal}</span>
+          <span>₹{total}</span>
         </div>
       </div>
 
