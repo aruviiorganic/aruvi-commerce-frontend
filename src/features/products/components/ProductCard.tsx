@@ -16,7 +16,6 @@ import { useState } from "react";
 
 import { toast } from "sonner";
 import { useAuth } from "../hooks/useAuth";
-import { useAppSelector } from "@/redux/hooks";
 
 interface ProductCardProps {
   product: Product;
