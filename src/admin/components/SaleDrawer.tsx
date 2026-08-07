@@ -79,8 +79,6 @@ const SaleDrawer = ({
 
             isSubmitting,
 
-            errors,
-
         },
 
     } = useForm<SaleForm>({

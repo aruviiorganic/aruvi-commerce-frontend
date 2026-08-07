@@ -1,9 +1,6 @@
-import { Bell, Search, User } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useAuth } from "@/features/products/hooks/useAuth";
+import { Bell, Search } from "lucide-react";
 
 const AdminHeader = () => {
-  const { logout } = useAuth();
 
   return (
     <header className="flex h-20 items-center justify-between border-b bg-white px-8 shadow-sm">

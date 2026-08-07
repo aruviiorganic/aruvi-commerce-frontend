@@ -7,7 +7,6 @@ import {
 
 import { Button } from "@/components/ui/button";
 import type { Order } from "../types/order";
-import StatusBadge from "./StatusBadge";
 import { useEffect, useState } from "react";
 import { updateOrderStatus } from "../services/admin.service";
 import { toast } from "sonner";

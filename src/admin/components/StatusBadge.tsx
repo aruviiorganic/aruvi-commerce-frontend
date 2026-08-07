@@ -1,7 +1,3 @@
-interface StatusBadgeProps {
-    status: string;
-}
-
 
 
 const statusStyles: Record<string, string> = {
@@ -33,19 +29,6 @@ interface Props {
 const StatusBadge = ({
     status,
 }: Props) => {
-
-    const styles = {
-
-        HEALTHY:
-            "bg-green-100 text-green-700",
-
-        LOW_STOCK:
-            "bg-yellow-100 text-yellow-700",
-
-        OUT_OF_STOCK:
-            "bg-red-100 text-red-700",
-
-    };
 
     return (
 

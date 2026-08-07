@@ -1,5 +1,4 @@
 import Container from "./Container";
-import logo from "@/assets/images/Aruvi_logo.png";
 
 const Footer = () => {
   return (

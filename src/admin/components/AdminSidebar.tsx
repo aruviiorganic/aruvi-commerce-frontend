@@ -4,9 +4,6 @@ import {
     ShoppingCart,
     BarChart3,
     Boxes,
-    Users,
-    Settings,
-    Leaf,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
