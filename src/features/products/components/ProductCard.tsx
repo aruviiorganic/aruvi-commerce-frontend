@@ -1,7 +1,12 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { ShoppingCart, Star } from "lucide-react";
-
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import {
+  ShoppingCart,
+  Star,
+  Plus,
+  Minus,
+  Loader2,
+} from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -10,7 +15,8 @@ import { useCart } from "@/features/products/hooks/useCart";
 import { useState } from "react";
 
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { useAuth } from "../hooks/useAuth";
+import { useAppSelector } from "@/redux/hooks";
 
 interface ProductCardProps {
   product: Product;
@@ -23,7 +29,94 @@ const ProductCard = ({
     ((product.mrp - product.sellingPrice) / product.mrp) * 100
   );
 
-  const { addToCart } = useCart();
+
+  const {
+    addToCart,
+    updateQuantity,
+    removeFromCart,
+    cart,
+  } = useCart();
+
+  const [updating, setUpdating] = useState(false);
+  const [action, setAction] = useState<"increase" | "decrease" | null>(null);
+
+  const cartItem = cart.items.find(
+    item => item.productId === product.id
+  );
+
+  const quantity = cartItem?.quantity ?? 0;
+
+  const increaseQuantity = async (
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (updating) return;
+
+    try {
+
+      setUpdating(true);
+      setAction("increase");
+      await updateQuantity(
+        product.id,
+        quantity + 1
+      );
+
+    } catch (error) {
+
+      console.error(error);
+
+    }
+    finally {
+
+      setUpdating(false);
+      setAction(null);
+
+    }
+  };
+
+  const decreaseQuantity = async (
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (updating) return;
+    try {
+      setUpdating(true);
+      setAction("decrease");
+      if (quantity === 1) {
+
+        await removeFromCart(product.id);
+
+      } else {
+
+        await updateQuantity(
+          product.id,
+          quantity - 1
+        );
+
+      }
+
+    } catch (error) {
+
+      console.error(error);
+
+    } finally {
+
+      setUpdating(false);
+      setAction(null);
+
+    }
+
+  };
+
+  const { isAuthenticated } = useAuth();
+
+  const navigate = useNavigate();
+
+  const location = useLocation();
 
   const [adding, setAdding] = useState(false);
 
@@ -35,18 +128,41 @@ const ProductCard = ({
   const handleAddToCart = async (
     e: React.MouseEvent<HTMLButtonElement>
   ) => {
+
     e.preventDefault();
     e.stopPropagation();
 
+    if (!isAuthenticated()) {
+
+      navigate("/login", {
+        state: {
+          from: location,
+          productId: product.id,
+        },
+      });
+
+      return;
+    }
+
     try {
+
       setAdding(true);
 
       await addToCart(product.id, 1);
-      toast.success("Added to cart");
+
+      toast.success("Added to cart", {
+        action: {
+          label: "View Cart",
+          onClick: () => navigate("/cart"),
+        },
+      });
 
     } finally {
+
       setAdding(false);
+
     }
+
   };
 
   return (
@@ -157,23 +273,90 @@ const ProductCard = ({
 
         <div className="border-t bg-gray-50 p-4">
 
-          <Button
-            className="w-full rounded-xl bg-green-700 hover:bg-green-800"
-            onClick={handleAddToCart}
-            disabled={adding}
-          >
-            {adding ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Adding...
-              </>
-            ) : (
-              <>
-                <ShoppingCart className="mr-2 h-4 w-4" />
-                Add To Cart
-              </>
-            )}
-          </Button>
+          {quantity === 0 ? (
+
+            <Button
+              className="w-full rounded-xl bg-green-700 hover:bg-green-800"
+              disabled={adding}
+              onClick={handleAddToCart}
+            >
+
+              {adding ? (
+
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Adding...
+                </>
+
+              ) : (
+
+                <>
+                  <ShoppingCart className="mr-2 h-4 w-4" />
+                  Add To Cart
+                </>
+
+              )}
+
+            </Button>
+
+          ) : (
+
+            <div className="flex h-7 items-center justify-between rounded-xl bg-green-700 px-3 shadow-sm">
+
+              <Button
+                variant="secondary"
+                className="h-4 w-4 rounded-full bg-white text-green-700 hover:bg-green-100"
+                size="icon"
+                disabled={updating}
+                onClick={decreaseQuantity}
+              >
+                {updating && action === "decrease" ? (
+
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+
+                ) : (
+
+                  <Minus className="h-1 w-1" />
+
+                )}
+
+              </Button>
+
+              <motion.span
+                key={quantity}
+                initial={{ scale: 0.8 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.15 }}
+                className="text-base font-semibold text-white"
+              >
+                {quantity}
+              </motion.span>
+
+              <Button
+                variant="secondary"
+                size="icon"
+                disabled={updating}
+                onClick={increaseQuantity}
+                className="h-4 w-4 rounded-full bg-white text-green-700 hover:bg-green-100"
+              >
+
+                {updating && action === "increase" ? (
+
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+
+                ) : (
+
+                  <Plus className="h-1 w-1" />
+
+                )}
+
+
+              </Button>
+
+            </div>
+
+          )}
+
         </div>
 
       </Card>

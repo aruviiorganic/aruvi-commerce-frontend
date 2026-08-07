@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/features/products/hooks/useAuth";
 import logo from "@/assets/images/Aruvi_logo.png";
+import { useCart } from "@/features/products/hooks/useCart";
+import { toast } from "sonner";
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email"),
@@ -20,10 +22,16 @@ const Login = () => {
   const { login } = useAuth();
 
   const navigate = useNavigate();
-const location = useLocation();
+  const location = useLocation();
+  const { addToCart } = useCart();
+  
 
-const from =
-  (location.state as { from?: { pathname: string } })?.from?.pathname || "/";
+  const state = location.state as {
+    from?: { pathname: string };
+    productId?: number;
+  };
+
+  const from = state?.from?.pathname || "/";
 
   const {
     register,
@@ -33,25 +41,40 @@ const from =
     resolver: zodResolver(loginSchema),
   });
 
-const onSubmit = async (data: LoginForm) => {
-  try {
-    await login(data);
-    navigate(from, { replace: true });
-  } catch (error) {
-    console.error(error);
-  }
-};
+  const onSubmit = async (data: LoginForm) => {
+    try {
+      await login(data);
+      // User came from Add To Cart
+      if (state?.productId) {
+
+        await addToCart(state.productId, 1);
+
+        toast.success("Product added to cart");
+
+
+        navigate("/cart", { replace: true });
+
+        return;
+      }
+
+      // Normal login
+      navigate(from, { replace: true });
+
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
-<div className="flex h-full flex-1 items-center justify-center bg-gray-50 px-4 py-12">
+    <div className="flex h-full flex-1 items-center justify-center bg-gray-50 px-4 py-12">
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
         <div className="flex justify-center mb-6">
-    <img
-        src={logo}
-        className="h-25 "
-        alt="Aruvi Organics"
-    />
-</div>
+          <img
+            src={logo}
+            className="h-25 "
+            alt="Aruvi Organics"
+          />
+        </div>
         <h1 className="mb-6 text-center text-3xl font-bold">
           Welcome Back
         </h1>

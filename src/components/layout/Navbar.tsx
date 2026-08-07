@@ -6,7 +6,14 @@ import {
   Package,
   LogOut,
   ChevronDown,
-} from "lucide-react"; import { useAppSelector } from "@/redux/hooks";
+  Menu,
+} from "lucide-react"; 
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { useAppSelector } from "@/redux/hooks";
 import { Button } from "@/components/ui/button";
 
 import { NavLink, useLocation } from "react-router-dom";
@@ -19,10 +26,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu"; import logo from "@/assets/images/Aruvi_logo.png";
+} from "@/components/ui/dropdown-menu"; 
+import logo from "@/assets/images/Aruvi_logo.png";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   const cartItems = useAppSelector((state) => state.cart.items);
   const { logout, isAuthenticated, user } = useAuth();
@@ -93,11 +102,11 @@ const Navbar = () => {
                   duration: 3
                 }}
 
-                className="h-28"
+               className="h-16 md:h-28"
               />
-              <span className="text-2xl font-bold tracking-tight text-green-700">
-                Aruvi Organics
-              </span>
+             <span className="hidden text-2xl font-bold tracking-tight text-green-700 md:block">
+    Aruvi Organics
+</span>
             </div>
           </NavLink>
 
@@ -232,6 +241,151 @@ const Navbar = () => {
 
             )}
           </div>
+
+          <div className="flex items-center gap-2 md:hidden">
+
+    {loggedIn && (
+
+        <NavLink to="/cart" className="relative">
+
+            <ShoppingCart className="h-6 w-6 text-green-700" />
+
+            {cartCount > 0 && (
+
+                <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs text-white">
+
+                    {cartCount}
+
+                </span>
+
+            )}
+
+        </NavLink>
+
+    )}
+
+   <Sheet
+  open={open}
+  onOpenChange={setOpen}
+>
+
+     <SheetTrigger >
+  <Button
+    variant="ghost"
+    size="icon"
+  >
+    <Menu className="h-6 w-6" />
+  </Button>
+</SheetTrigger>
+
+   <SheetContent side="right" className="w-72">
+
+  {loggedIn && (
+
+    <div className="border-b pb-5">
+
+      <h2 className="text-lg font-semibold">
+        Hey, {user?.name} 👋
+      </h2>
+
+      <p className="text-sm text-gray-500">
+        Welcome back
+      </p>
+
+    </div>
+
+  )}
+
+  <nav className="mt-6 space-y-2">
+
+    <NavLink
+      to="/"
+      onClick={() => setOpen(false)}
+      className="block rounded-xl px-4 py-3 hover:bg-green-50"
+    >
+      Home
+    </NavLink>
+
+    <NavLink
+      to="/shop"
+      onClick={() => setOpen(false)}
+      className="block rounded-xl px-4 py-3 hover:bg-green-50"
+    >
+      Products
+    </NavLink>
+
+    {loggedIn && (
+
+      <>
+        <NavLink
+          to="/orders"
+          onClick={() => setOpen(false)}
+          className="block rounded-xl px-4 py-3 hover:bg-green-50"
+        >
+          My Orders
+        </NavLink>
+
+        {user?.role === "ROLE_ADMIN" && (
+
+          <NavLink
+            to="/admin"
+            onClick={() => setOpen(false)}
+            className="block rounded-xl px-4 py-3 hover:bg-green-50"
+          >
+            Admin Dashboard
+          </NavLink>
+
+        )}
+
+      </>
+
+    )}
+
+    {!loggedIn && (
+
+      <>
+        <NavLink
+          to="/login"
+          onClick={() => setOpen(false)}
+          className="block rounded-xl px-4 py-3 hover:bg-green-50"
+        >
+          Login
+        </NavLink>
+
+        <NavLink
+          to="/register"
+          onClick={() => setOpen(false)}
+          className="block rounded-xl px-4 py-3 hover:bg-green-50"
+        >
+          Register
+        </NavLink>
+
+      </>
+
+    )}
+
+  </nav>
+
+  {loggedIn && (
+
+    <Button
+      variant="destructive"
+      className="mt-8 w-full"
+      onClick={() => {
+        setOpen(false);
+        logout();
+      }}
+    >
+      Logout
+    </Button>
+
+  )}
+
+</SheetContent>
+
+    </Sheet>
+
+</div>
         </div>
       </Container>
     </motion.header>

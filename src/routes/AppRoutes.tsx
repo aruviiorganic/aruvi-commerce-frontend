@@ -8,7 +8,8 @@ import Cart from "@/pages/Cart/Cart";
 import ProtectedRoute from "./ProtectedRoute";
 import Checkout from "@/pages/Checkout";
 import PaymentSuccess from "@/pages/PaymentSuccess";
-import Orders from "@/admin/pages/Orders";
+import AdminOrders from "@/admin/pages/Orders";
+import Orders from "@/pages/Orders";
 import ProductDetailsPage from "@/features/products/pages/ProductDetailsPage";
 import AdminLayout from "@/admin/layouts/AdminLayout";
 import Dashboard from "@/admin/pages/Dashboard";
@@ -41,7 +42,7 @@ const AppRoutes = () => {
             
             <Route
               path="orders"
-              element={<Orders />}
+              element={<AdminOrders />}
             />
           </Route>
 
