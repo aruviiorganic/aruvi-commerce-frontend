@@ -18,7 +18,7 @@ const GlobalLoader = () => {
       <img
         src={logo}
         alt="Aruvi Organics"
-        className="mb-4 h-20 w-auto animate-pulse"
+        className="mb-4 h-20 w-16 animate-pulse"
       />
 
       <Loader2 className="h-8 w-8 animate-spin text-green-700" />

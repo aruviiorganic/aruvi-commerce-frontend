@@ -32,22 +32,22 @@ const ProductCard = ({
       ? `${product.weight / 1000} L`
       : `${product.weight} ml`;
 
-      const handleAddToCart = async (
-  e: React.MouseEvent<HTMLButtonElement>
-) => {
-  e.preventDefault();
-  e.stopPropagation();
+  const handleAddToCart = async (
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
+    e.preventDefault();
+    e.stopPropagation();
 
-  try {
-    setAdding(true);
+    try {
+      setAdding(true);
 
-    await addToCart(product.id, 1);
-    toast.success("Added to cart");
+      await addToCart(product.id, 1);
+      toast.success("Added to cart");
 
-  } finally {
-    setAdding(false);
-  }
-};
+    } finally {
+      setAdding(false);
+    }
+  };
 
   return (
     <motion.div
@@ -85,6 +85,9 @@ const ProductCard = ({
               <img
                 src={product.imageUrl}
                 alt={product.name}
+                onError={(e) => {
+                  e.currentTarget.src = "/placeholder-product.png";
+                }}
                 className="h-full object-contain transition-transform duration-300 group-hover:scale-105"
               />
 
@@ -154,23 +157,23 @@ const ProductCard = ({
 
         <div className="border-t bg-gray-50 p-4">
 
-         <Button
-  className="w-full rounded-xl bg-green-700 hover:bg-green-800"
-  onClick={handleAddToCart}
-  disabled={adding}
->
-  {adding ? (
-    <>
-      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-      Adding...
-    </>
-  ) : (
-    <>
-      <ShoppingCart className="mr-2 h-4 w-4" />
-      Add To Cart
-    </>
-  )}
-</Button>
+          <Button
+            className="w-full rounded-xl bg-green-700 hover:bg-green-800"
+            onClick={handleAddToCart}
+            disabled={adding}
+          >
+            {adding ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Adding...
+              </>
+            ) : (
+              <>
+                <ShoppingCart className="mr-2 h-4 w-4" />
+                Add To Cart
+              </>
+            )}
+          </Button>
         </div>
 
       </Card>

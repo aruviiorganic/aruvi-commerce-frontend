@@ -9,7 +9,7 @@ import {
 } from "lucide-react"; import { useAppSelector } from "@/redux/hooks";
 import { Button } from "@/components/ui/button";
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Container from "./Container";
 import { useAuth } from "@/features/products/hooks/useAuth";
@@ -25,9 +25,14 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   const cartItems = useAppSelector((state) => state.cart.items);
-  const { logout, isAuthenticated } = useAuth();
+  const { logout, isAuthenticated, user } = useAuth();
 
   const loggedIn = isAuthenticated();
+  const location = useLocation();
+
+  const isAuthPage =
+    location.pathname === "/login" ||
+    location.pathname === "/register";
 
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
@@ -47,6 +52,14 @@ const Navbar = () => {
   const navItems = [
     { label: "Home", path: "/" },
     { label: "Products", path: "/shop" },
+    ...(user?.role === "ROLE_ADMIN"
+      ? [
+        {
+          label: "Admin",
+          path: "/admin",
+        },
+      ]
+      : []),
   ];
 
   return (
@@ -80,7 +93,7 @@ const Navbar = () => {
                   duration: 3
                 }}
 
-                className="h-14"
+                className="h-28"
               />
               <span className="text-2xl font-bold tracking-tight text-green-700">
                 Aruvi Organics
@@ -151,8 +164,16 @@ const Navbar = () => {
                   >
                     <User className="h-5 w-5" />
 
-                    <span>Account</span>
+                    <div className="flex flex-col items-start">
 
+                      <span className="text-sm font-semibold">
+
+                        Hey, {user?.name}
+
+                      </span>
+
+
+                    </div>
                     <ChevronDown className="h-4 w-4" />
                   </Button>
 
@@ -178,7 +199,6 @@ const Navbar = () => {
                   </DropdownMenuItem>
 
                   <DropdownMenuSeparator />
-
                   <DropdownMenuItem
                     onClick={logout}
                     className="cursor-pointer text-red-600"
@@ -196,11 +216,19 @@ const Navbar = () => {
 
             ) : (
 
-              <NavLink to="/login">
-                <Button>
-                  Login / Register
-                </Button>
-              </NavLink>
+              !isAuthPage && (
+
+                <NavLink to="/login">
+
+                  <Button>
+
+                    Login / Register
+
+                  </Button>
+
+                </NavLink>
+
+              )
 
             )}
           </div>

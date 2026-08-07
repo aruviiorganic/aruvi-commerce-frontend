@@ -43,12 +43,12 @@ const onSubmit = async (data: LoginForm) => {
 };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+<div className="flex h-full flex-1 items-center justify-center bg-gray-50 px-4 py-12">
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
         <div className="flex justify-center mb-6">
     <img
         src={logo}
-        className="h-24"
+        className="h-25 "
         alt="Aruvi Organics"
     />
 </div>

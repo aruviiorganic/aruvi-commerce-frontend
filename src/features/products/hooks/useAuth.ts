@@ -7,6 +7,7 @@ import type {
   LoginRequest,
   RegisterRequest,
 } from "@/features/auth/types/auth";
+import { getCurrentUser } from "@/utils/jwt";
 
 export const useAuth = () => {
   const navigate = useNavigate();
@@ -73,10 +74,31 @@ const isAuthenticated = () => {
     }
 };
 
+const getUserRole = () => {
+    const token = localStorage.getItem("token");
+
+    if (!token) return null;
+
+    try {
+        const decoded: any = jwtDecode(token);
+
+        return decoded.role;
+    } catch {
+        return null;
+    }
+};
+
+const isAdmin = () => {
+    return getUserRole() === "ROLE_ADMIN";
+};
+
   return {
     login,
     register,
     logout,
     isAuthenticated,
+    isAdmin,
+    getUserRole,
+     user: getCurrentUser(),
   };
 };

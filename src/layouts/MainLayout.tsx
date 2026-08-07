@@ -11,22 +11,28 @@ const MainLayout = () => {
   const { isAuthenticated } = useAuth();
   const { fetchCart } = useCart();
 
+  const authenticated = isAuthenticated();
+
   useEffect(() => {
     if (isAuthenticated()) {
       fetchCart();
     }
-  }, [fetchCart]);
+  }, [fetchCart, authenticated]);
 
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
+
       <Navbar />
 
-      <main className="min-h-screen">
+      <main className="flex-1">
+
         <Outlet />
+
       </main>
 
       <Footer />
-    </>
+
+    </div>
   );
 };
 
