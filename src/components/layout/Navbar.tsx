@@ -142,7 +142,7 @@ const Navbar = () => {
 
             {/* Cart */}
 
-            {isAuthenticated() && (
+            {/* {isAuthenticated() && ( */}
               <NavLink
                 to="/cart"
                 className="relative rounded-full p-2 hover:bg-green-50"
@@ -159,7 +159,7 @@ const Navbar = () => {
                   </motion.span>
                 )}
               </NavLink>
-            )}
+            {/* )} */}
 
             {loggedIn ? (
 
@@ -244,7 +244,7 @@ const Navbar = () => {
 
           <div className="flex items-center gap-2 md:hidden">
 
-    {loggedIn && (
+    {/* {loggedIn && ( */}
 
         <NavLink to="/cart" className="relative">
 
@@ -262,7 +262,7 @@ const Navbar = () => {
 
         </NavLink>
 
-    )}
+    {/* )} */}
 
    <Sheet
   open={open}

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useCart } from "@/features/products/hooks/useCart";
 import CartSkeleton from "@/features/cart/components/CartSkeleton";
 import EmptyCart from "@/features/cart/components/EmptyCart";
@@ -8,14 +8,15 @@ import CartSummary from "@/features/cart/components/CartSummary";
 const Cart = () => {
     const {
         cart,
-        fetchCart,
+        // fetchCart,
         updateQuantity,
         removeFromCart,
     } = useCart();
+    const navigate = useNavigate();
 
-    useEffect(() => {
-        fetchCart();
-    }, [fetchCart]);
+    // useEffect(() => {
+    //     fetchCart();
+    // }, [fetchCart]);
 
     if (cart.loading) {
         return <CartSkeleton />;
@@ -69,7 +70,7 @@ const Cart = () => {
                     total={cart.grandTotal}
                     itemCount={cart.items.length}
                     loading={false}
-                    onCheckout={() => { }}
+                   onCheckout={() => navigate("/checkout")}
                 />
             </div>
         </div>

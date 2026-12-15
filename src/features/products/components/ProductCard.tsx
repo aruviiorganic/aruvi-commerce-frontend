@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+// import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ShoppingCart,
   Star,
@@ -15,7 +16,7 @@ import { useCart } from "@/features/products/hooks/useCart";
 import { useState } from "react";
 
 import { toast } from "sonner";
-import { useAuth } from "../hooks/useAuth";
+// import { useAuth } from "../hooks/useAuth";
 
 interface ProductCardProps {
   product: Product;
@@ -111,11 +112,11 @@ const ProductCard = ({
 
   };
 
-  const { isAuthenticated } = useAuth();
+  // const { isAuthenticated } = useAuth();
 
   const navigate = useNavigate();
 
-  const location = useLocation();
+  // const location = useLocation();
 
   const [adding, setAdding] = useState(false);
 
@@ -131,23 +132,23 @@ const ProductCard = ({
     e.preventDefault();
     e.stopPropagation();
 
-    if (!isAuthenticated()) {
+    // if (!isAuthenticated()) {
 
-      navigate("/login", {
-        state: {
-          from: location,
-          productId: product.id,
-        },
-      });
+    //   navigate("/login", {
+    //     state: {
+    //       from: location,
+    //       productId: product.id,
+    //     },
+    //   });
 
-      return;
-    }
+    //   return;
+    // }
 
     try {
 
       setAdding(true);
 
-      await addToCart(product.id, 1);
+      await addToCart(product, 1);
 
       toast.success("Added to cart", {
         action: {

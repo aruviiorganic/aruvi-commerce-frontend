@@ -64,7 +64,7 @@ const CartSummary = ({
       <div className="mt-8 space-y-3 text-sm text-gray-600">
         <div className="flex items-center gap-3">
           <ShieldCheck className="h-5 w-5 text-green-700" />
-          Secure Payments
+          Secure Order Placement
         </div>
 
         <div className="flex items-center gap-3">

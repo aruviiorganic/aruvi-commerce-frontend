@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/features/products/hooks/useAuth";
 import logo from "@/assets/images/Aruvi_logo.png";
-import { useCart } from "@/features/products/hooks/useCart";
-import { toast } from "sonner";
+// import { useCart } from "@/features/products/hooks/useCart";
+// import { toast } from "sonner";
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email"),
@@ -23,7 +23,7 @@ const Login = () => {
 
   const navigate = useNavigate();
   const location = useLocation();
-  const { addToCart } = useCart();
+  // const { addToCart } = useCart();
   
 
   const state = location.state as {
@@ -45,17 +45,17 @@ const Login = () => {
     try {
       await login(data);
       // User came from Add To Cart
-      if (state?.productId) {
+      // if (state?.productId) {
 
-        await addToCart(state.productId, 1);
+      //   await addToCart(state.productId, 1);
 
-        toast.success("Product added to cart");
+      //   toast.success("Product added to cart");
 
 
-        navigate("/cart", { replace: true });
+      //   navigate("/cart", { replace: true });
 
-        return;
-      }
+      //   return;
+      // }
 
       // Normal login
       navigate(from, { replace: true });
