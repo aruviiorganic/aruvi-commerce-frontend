@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { useCart } from "@/features/products/hooks/useCart";
+import { useNavigate } from "react-router-dom";
 
 // import { placeOrder } from "@/features/orders/api/orderApi";
 // import {
@@ -15,7 +16,7 @@ import { useCart } from "@/features/products/hooks/useCart";
 // }
 
 export const useCheckout = () => {
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
 
   // const { fetchCart } = useCart();
   const { cart, clearLocalCart } = useCart();
@@ -181,6 +182,7 @@ export const useCheckout = () => {
       `Order placed successfully! Reference: ${result.orderReference}`
     );
 
+    navigate("/");
   } catch (error) {
     console.error("Checkout error:", error);
 

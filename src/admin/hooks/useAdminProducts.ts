@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import * as productApi from "../api/productApi";
 import type {
   Product,
-  CreateProductRequest,
+  // CreateProductRequest,
   UpdateProductRequest,
 } from "../types/product";
 
@@ -26,16 +26,16 @@ export const useAdminProducts = () => {
     fetchProducts();
   }, [fetchProducts]);
 
-const createProduct = async (
-  product: CreateProductRequest
-): Promise<void> => {
+// const createProduct = async (
+//   product: CreateProductRequest
+// ): Promise<void> => {
 
-  await productApi.createProduct(product);
+//   // await productApi.createProduct(product);
 
-  await fetchProducts();
+//   // await fetchProducts();
 
-  return;
-};
+//   return;
+// };
 const updateProduct = async (
   id: number,
   product: UpdateProductRequest
@@ -58,7 +58,7 @@ const updateProduct = async (
     products,
     loading,
     fetchProducts,
-    createProduct,
+    // createProduct,
     updateProduct,
     deleteProduct,
   };

@@ -11,10 +11,11 @@ export const useProducts = () => {
         const fetchProducts = async () => {
             try {
                 const data = await getProducts();
-                data.content.forEach((product: any) => {
-                    console.log(product.name, product.category);
-                });
-                setProducts(data.content ?? []);
+                // data.content.forEach((product: any) => {
+                //     console.log(product.name, product.category);
+                // });
+                // setProducts(data.content ?? []);
+                setProducts(data);
             } catch {
                 setError("Failed to load products.");
             } finally {

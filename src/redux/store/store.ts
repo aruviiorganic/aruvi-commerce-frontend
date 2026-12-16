@@ -4,7 +4,21 @@ import loadingReducer from "../slices/loadingSlice";
 
 import { combineReducers } from "@reduxjs/toolkit";
 import { persistReducer, persistStore } from "redux-persist";
-import storage from "redux-persist/lib/storage";
+
+const storage = {
+  getItem: (key: string): Promise<string | null> =>
+    Promise.resolve(window.localStorage.getItem(key)),
+
+  setItem: (key: string, value: string): Promise<string> => {
+    window.localStorage.setItem(key, value);
+    return Promise.resolve(value);
+  },
+
+  removeItem: (key: string): Promise<void> => {
+    window.localStorage.removeItem(key);
+    return Promise.resolve();
+  },
+};
 
 const rootReducer = combineReducers({
   cart: cartReducer,

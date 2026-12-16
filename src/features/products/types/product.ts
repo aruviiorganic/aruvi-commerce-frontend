@@ -11,4 +11,5 @@ export interface Product {
     featured?: boolean;
     rating?: number;
     weight: number;
+    isActive?: boolean;
 }

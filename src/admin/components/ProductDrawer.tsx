@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import type {
   Product,
-  CreateProductRequest,
+  // CreateProductRequest,
   UpdateProductRequest,
 } from "../types/product";
 
@@ -40,9 +40,9 @@ interface Props {
 
   onSave: () => void;
 
-  createProduct: (
-    product: CreateProductRequest
-  ) => Promise<void>;
+  // createProduct: (
+  //   product: CreateProductRequest
+  // ) => Promise<void>;
 
   updateProduct: (
     id: number,
@@ -54,7 +54,7 @@ const ProductDrawer = ({
   onClose,
   product,
   onSave,
-  createProduct,
+  // createProduct,
   updateProduct,
 }: Props) => {
 
@@ -123,7 +123,7 @@ const onSubmit = async (
 
     } else {
 
-      await createProduct(data);
+      // await createProduct(data);
 
       toast.success("Product Added");
 

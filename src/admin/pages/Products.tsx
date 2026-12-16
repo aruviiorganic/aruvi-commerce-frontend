@@ -15,7 +15,7 @@ const {
   products,
   loading,
   fetchProducts,
-  createProduct,
+//   createProduct,
   updateProduct,
   deleteProduct,
 } = useAdminProducts();
@@ -99,7 +99,7 @@ const [deleteLoading, setDeleteLoading] = useState(false);
   onClose={() => setDrawerOpen(false)}
   product={selectedProduct}
   onSave={fetchProducts}
-  createProduct={createProduct}
+//   createProduct={createProduct}
   updateProduct={updateProduct}
 />
 <DeleteDialog
