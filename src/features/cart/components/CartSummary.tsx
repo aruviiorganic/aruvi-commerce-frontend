@@ -1,4 +1,4 @@
-import { ShieldCheck, Leaf, Truck, BadgeCheck } from "lucide-react";
+import { ShieldCheck, Leaf, Truck, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/features/products/hooks/useCart";
 
@@ -34,23 +34,21 @@ const CartSummary = ({
         </div>
 
         <div className="flex justify-between">
-          <span>Shipping</span>
-          <span className="font-semibold text-green-600">
-            FREE
+          <span>Delivery</span>
+          <span className="text-right font-medium text-green-700">
+            Confirmed on WhatsApp
           </span>
-        </div>
-
-        <div className="flex justify-between">
-          <span>Discount</span>
-          <span>₹0</span>
         </div>
 
         <hr />
 
         <div className="flex justify-between text-xl font-bold">
-          <span>Total</span>
+          <span>Subtotal</span>
           <span>₹{total}</span>
         </div>
+        <p className="text-xs text-gray-500">
+          Delivery charge and payment will be confirmed on WhatsApp.
+        </p>
       </div>
 
       <Button
@@ -64,7 +62,7 @@ const CartSummary = ({
       <div className="mt-8 space-y-3 text-sm text-gray-600">
         <div className="flex items-center gap-3">
           <ShieldCheck className="h-5 w-5 text-green-700" />
-          Secure Order Placement
+          Order on WhatsApp, no account needed
         </div>
 
         <div className="flex items-center gap-3">
@@ -74,12 +72,12 @@ const CartSummary = ({
 
         <div className="flex items-center gap-3">
           <Truck className="h-5 w-5 text-green-700" />
-          Fast Delivery
+          Delivery confirmed on WhatsApp
         </div>
 
         <div className="flex items-center gap-3">
-          <BadgeCheck className="h-5 w-5 text-green-700" />
-          Lab Tested Quality
+          <MessageCircle className="h-5 w-5 text-green-700" />
+          Made fresh in small batches
         </div>
       </div>
     </div>

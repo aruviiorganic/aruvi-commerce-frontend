@@ -4,6 +4,7 @@ import CartSkeleton from "@/features/cart/components/CartSkeleton";
 import EmptyCart from "@/features/cart/components/EmptyCart";
 import CartItem from "@/features/cart/components/CartItem";
 import CartSummary from "@/features/cart/components/CartSummary";
+import { useSeo } from "@/hooks/useSeo";
 
 const Cart = () => {
     const {
@@ -13,6 +14,12 @@ const Cart = () => {
         removeFromCart,
     } = useCart();
     const navigate = useNavigate();
+    useSeo({
+        title: "Your Cart | Aruvi Organics",
+        description:
+            "Review your Aruvi Organics cart and place your order on WhatsApp.",
+        path: "/cart",
+    });
 
     // useEffect(() => {
     //     fetchCart();

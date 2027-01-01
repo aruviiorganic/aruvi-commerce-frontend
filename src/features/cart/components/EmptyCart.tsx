@@ -11,15 +11,15 @@ const EmptyCart = () => {
         className="mb-5 h-20 w-20 text-gray-400"
       />
 
-      <h2 className="text-2xl font-bold">
+      <h1 className="text-2xl font-bold">
         Your cart is empty
-      </h2>
+      </h1>
 
       <p className="mt-2 text-gray-500">
         Looks like you haven't added anything yet.
       </p>
 
-      <Button className="mt-6" onClick={() => navigate("/")}>Continue Shopping</Button>
+      <Button className="mt-6 bg-green-700 hover:bg-green-800" onClick={() => navigate("/shop")}>Continue Shopping</Button>
     </div>
   );
 };

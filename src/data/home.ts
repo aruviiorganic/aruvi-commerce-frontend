@@ -1,11 +1,10 @@
 export const heroContent = {
-  badge: "🌿 100% Natural & Farm Fresh",
+  badge: "\u{1F33F} 100% Natural & Farm Fresh",
 
-  title: `Pure Goodness,
-Straight From Nature.`,
+  title: `Pure Goodness,\nStraight From Nature.`,
 
   description:
-    "Experience authentic Bilona Ghee, Hill Harvest Honey and Cold-Pressed Coconut Oil made with traditional methods and delivered fresh to your home.",
+    "Pure cow ghee made fresh in small batches, wood-pressed coconut oil, groundnut oil and whole pepper from Aruvi Organics. Order easily on WhatsApp.",
 
   primaryButton: "Shop Now",
 

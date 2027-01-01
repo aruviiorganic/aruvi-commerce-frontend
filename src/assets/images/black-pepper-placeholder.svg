@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+  <rect width="600" height="750" fill="#FAF6EA"/>
+  <circle cx="300" cy="330" r="215" fill="#E8F5E9"/>
+  <!-- pouch -->
+  <path d="M205 210 h190 l18 360 c1 26 -19 46 -45 46 h-136 c-26 0 -46 -20 -45 -46 z" fill="#2E5B33"/>
+  <rect x="198" y="182" width="204" height="34" rx="10" fill="#1B5E20"/>
+  <!-- label -->
+  <rect x="228" y="300" width="144" height="190" rx="14" fill="#FFFDF6"/>
+  <text x="300" y="342" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="bold" fill="#1B5E20">ARUVI</text>
+  <text x="300" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#7A4A21">ORGANICS</text>
+  <line x1="258" y1="388" x2="342" y2="388" stroke="#D9A441" stroke-width="3"/>
+  <text x="300" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#333333">Black Pepper</text>
+  <!-- peppercorns -->
+  <g fill="#2B2B2B">
+    <circle cx="272" cy="452" r="11"/><circle cx="300" cy="462" r="11"/><circle cx="328" cy="452" r="11"/>
+    <circle cx="286" cy="440" r="9"/><circle cx="314" cy="440" r="9"/>
+  </g>
+  <text x="300" y="680" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#1B5E20">Whole Black Pepper</text>
+  <text x="300" y="714" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#8A8A7A">Product photo coming soon</text>
+</svg>

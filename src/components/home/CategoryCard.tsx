@@ -23,7 +23,10 @@ const CategoryCard = ({
       >
         <img
           src={image}
-          alt={title}
+          alt={`${title} - Aruvi Organics`}
+          loading="lazy"
+          width={400}
+          height={400}
           className="mx-auto h-52 object-contain transition-transform duration-300 group-hover:scale-110"
         />
 

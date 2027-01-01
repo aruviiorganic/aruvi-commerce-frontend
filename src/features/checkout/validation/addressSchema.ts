@@ -1,17 +1,18 @@
 import { z } from "zod";
 
 export const addressSchema = z.object({
-  fullName: z.string().min(3, "Full name is required"),
+  fullName: z.string().trim().min(3, "Full name is required"),
 
   phone: z
     .string()
-    .regex(/^[6-9]\d{9}$/, "Enter a valid phone number"),
+    .trim()
+    .regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit phone number"),
 
-  addressLine: z.string().min(10, "Address is too short"),
+  addressLine: z.string().trim().min(10, "Please enter your full address"),
 
-  city: z.string().min(2),
+  city: z.string().trim().min(2, "City is required"),
 
-  state: z.string().min(2),
+  state: z.string().trim().min(2, "State is required"),
 
   pincode: z
     .string()

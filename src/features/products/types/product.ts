@@ -11,5 +11,7 @@ export interface Product {
     featured?: boolean;
     rating?: number;
     weight: number;
+    /** Display size, e.g. "500 ml", "1 Litre", "250 g". */
+    sizeLabel: string;
     isActive?: boolean;
 }

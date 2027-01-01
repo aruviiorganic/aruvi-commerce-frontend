@@ -35,6 +35,10 @@ const cartSlice = createSlice({
 ) {
   const { product, quantity } = action.payload;
 
+  if (product.stock <= 0 || quantity <= 0) {
+    return;
+  }
+
   const existingItem = state.items.find(
     (item) => item.productId === product.id
   );
@@ -49,6 +53,7 @@ const cartSlice = createSlice({
       quantity,
       price: product.sellingPrice,
       total: product.sellingPrice * quantity,
+      imageUrl: product.imageUrl,
     });
   }
 
@@ -57,27 +62,6 @@ const cartSlice = createSlice({
     0
   );
 },
-    //     addItem(
-    //   state,
-    //   action: PayloadAction<{ productId: number; quantity: number }>
-    // ) {
-    //   const { productId, quantity } = action.payload;
-    //   const existingItem = state.items.find(
-    //     (item) => item.productId === productId
-    //   );
-
-    //   if (existingItem) {
-    //     existingItem.quantity += quantity;
-    //     existingItem.total = existingItem.quantity * existingItem.price;
-    //   } else {
-    //     // Product details and price will be populated from the product catalogue.
-    //   }
-
-    //   state.grandTotal = state.items.reduce(
-    //     (total, item) => total + item.total,
-    //     0
-    //   );
-    // },
 
     updateItemQuantity(
       state,

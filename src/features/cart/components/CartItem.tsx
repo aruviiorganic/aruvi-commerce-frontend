@@ -1,6 +1,7 @@
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CartItem as CartItemType } from "../types/cart";
+import { PRODUCTS } from "@/features/products/services/product.service";
 
 interface Props {
   item: CartItemType;
@@ -15,13 +16,25 @@ const CartItem = ({
   onDecrease,
   onRemove,
 }: Props) => {
+  const imageUrl =
+    item.imageUrl ??
+    PRODUCTS.find((product) => product.id === item.productId)?.imageUrl;
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg">
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         {/* Product */}
         <div className="flex items-center gap-5">
-          <div className="flex h-24 w-24 items-center justify-center rounded-xl bg-gray-100 text-4xl">
-            🫙
+          <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#FAFAF7] p-2">
+            {imageUrl && (
+              <img
+                src={imageUrl}
+                alt={`${item.productName} - Aruvi Organics`}
+                loading="lazy"
+                width={96}
+                height={96}
+                className="h-full object-contain"
+              />
+            )}
           </div>
 
           <div>
@@ -36,7 +49,7 @@ const CartItem = ({
         </div>
 
         {/* Quantity + Total */}
-        <div className="flex flex-col items-end gap-4">
+        <div className="flex flex-row items-center justify-between gap-4 md:flex-col md:items-end">
           <div className="flex items-center rounded-full border">
             <Button
               variant="ghost"

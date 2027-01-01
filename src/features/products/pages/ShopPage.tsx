@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import ProductGrid from "../components/ProductGrid";
 import ProductSkeleton from "../components/ProductSkeleton";
@@ -6,16 +6,24 @@ import { Button } from "@/components/ui/button";
 import { useProducts } from "../hooks/useProducts";
 import SearchBar from "../components/SearchBar";
 import { useSearchParams } from "react-router-dom";
+import { useSeo } from "@/hooks/useSeo";
 
 const categories = [
     "All",
     "Ghee",
-    "Honey",
     "Coconut Oil",
     "Groundnut Oil",
+    "Spices",
+    "Honey",
 ];
 
 const ShopPage = () => {
+    useSeo({
+        title: "Shop Pure Cow Ghee, Oils & Whole Pepper | Aruvi Organics",
+        description:
+            "Shop Aruvi Organics pure cow ghee, wood-pressed coconut oil, groundnut oil, whole black pepper and honey. Prices shown on each product; order on WhatsApp.",
+        path: "/shop",
+    });
     const [searchParams] = useSearchParams();
 
 const categoryFromUrl =
@@ -23,6 +31,10 @@ const categoryFromUrl =
 
 const [selectedCategory, setSelectedCategory] =
   useState(categoryFromUrl);
+
+    useEffect(() => {
+        setSelectedCategory(categoryFromUrl);
+    }, [categoryFromUrl]);
 
     const { products, loading, error } = useProducts();
     const [searchTerm, setSearchTerm] = useState("");
@@ -70,7 +82,7 @@ const [selectedCategory, setSelectedCategory] =
                 </h1>
 
                 <p className="mt-3 text-gray-600">
-                    Farm Fresh • Pure • Direct From Source
+                    Pure cow ghee, wood-pressed oils and whole pepper. Order on WhatsApp.
                 </p>
 
             </div>

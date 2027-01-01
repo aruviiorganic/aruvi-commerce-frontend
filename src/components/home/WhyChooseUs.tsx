@@ -17,28 +17,29 @@ const features = [
   },
   {
     icon: ShieldCheck,
-    title: "Lab Tested",
-    description: "Every batch is quality checked before reaching you.",
+    title: "No Additives",
+    description: "No additives and no preservatives in our products.",
   },
   {
     icon: Sprout,
     title: "Farm Fresh",
-    description: "Sourced directly from trusted farmers and beekeepers.",
+    description: "Fresh products, packed carefully for your family.",
   },
   {
     icon: Droplets,
-    title: "Cold Pressed",
-    description: "Traditional extraction preserves nutrients and aroma.",
+    title: "Wood-Pressed Oils",
+    description: "Wood-pressed coconut oil and groundnut oil.",
   },
   {
     icon: HeartHandshake,
-    title: "Made with Care",
-    description: "Prepared using traditional methods for authentic taste.",
+    title: "Made Fresh in Small Batches",
+    description: "Our pure cow ghee is made fresh in small batches.",
   },
   {
     icon: Truck,
-    title: "Fast Delivery",
-    description: "Fresh products delivered safely to your doorstep.",
+    title: "Order on WhatsApp",
+    description:
+      "Add products to your cart and send your order on WhatsApp. Delivery charge and payment are confirmed there.",
   },
 ];
 
@@ -56,8 +57,8 @@ const WhyChooseUs = () => {
           </h2>
 
           <p className="mt-6 text-lg leading-8 text-gray-600">
-            Every Aruvi Organics product is crafted with authenticity,
-            traditional methods, and uncompromising quality.
+            Pure cow ghee, wood-pressed oils and whole pepper from
+            Aruvi Organics, made with care for your family.
           </p>
         </div>
 

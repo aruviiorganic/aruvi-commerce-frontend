@@ -9,8 +9,8 @@ import {
 const features = [
   {
     icon: Truck,
-    title: "Free Delivery",
-    description: "On eligible orders",
+    title: "Easy WhatsApp Ordering",
+    description: "Delivery charge confirmed on WhatsApp",
   },
   {
     icon: Leaf,
@@ -19,13 +19,13 @@ const features = [
   },
   {
     icon: ShieldCheck,
-    title: "Lab Tested",
-    description: "Quality Assured",
+    title: "No Additives",
+    description: "No preservatives",
   },
   {
     icon: HeartHandshake,
-    title: "Traditional Methods",
-    description: "Made with Care",
+    title: "Made Fresh in Small Batches",
+    description: "Made with care",
   },
 ];
 

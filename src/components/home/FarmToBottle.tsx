@@ -1,38 +1,39 @@
 import Container from "@/components/layout/Container";
 import { motion } from "framer-motion";
 import {
-  Trees,
-  Wheat,
-  CookingPot,
-  ShieldCheck,
+  ShoppingBasket,
+  ShoppingCart,
+  MessageCircle,
+  BadgeCheck,
   PackageCheck,
 } from "lucide-react";
 
 const steps = [
   {
-    icon: Trees,
-    title: "Farm",
-    description: "Sourced from trusted farmers and beekeepers.",
+    icon: ShoppingBasket,
+    title: "Choose Products",
+    description: "Pick your ghee, oils and pepper from the shop.",
   },
   {
-    icon: Wheat,
-    title: "Harvest",
-    description: "Collected fresh at the right stage for maximum quality.",
+    icon: ShoppingCart,
+    title: "Add to Cart",
+    description: "Select the size and quantity you need.",
   },
   {
-    icon: CookingPot,
-    title: "Traditional Processing",
-    description: "Prepared using time-tested methods to preserve nutrition.",
+    icon: MessageCircle,
+    title: "Order on WhatsApp",
+    description: "Your order opens in WhatsApp, ready to send.",
   },
   {
-    icon: ShieldCheck,
-    title: "Lab Tested",
-    description: "Quality checked for purity and safety.",
+    icon: BadgeCheck,
+    title: "We Confirm",
+    description:
+      "We confirm availability, delivery charge and payment on WhatsApp.",
   },
   {
     icon: PackageCheck,
     title: "Delivered",
-    description: "Packed carefully and shipped fresh to your doorstep.",
+    description: "Packed carefully and delivered to your doorstep.",
   },
 ];
 
@@ -42,20 +43,20 @@ const FarmToBottle = () => {
       <Container>
         <div className="mx-auto mb-16 max-w-3xl text-center">
           <p className="font-semibold uppercase tracking-[0.3em] text-green-700">
-            Farm to Bottle
+            How Ordering Works
           </p>
 
           <h2 className="mt-4 text-4xl font-bold">
-            Every Product Has a Story
+            Ordering Is Simple
           </h2>
 
           <p className="mt-6 text-lg text-gray-600">
-            We believe in transparency. Here's how your products travel
-            from nature to your home.
+            No account and no online payment needed. Send your order on
+            WhatsApp and we will confirm everything there.
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-5">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-5">
           {steps.map((step, index) => {
             const Icon = step.icon;
 

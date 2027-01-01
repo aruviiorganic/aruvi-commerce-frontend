@@ -7,9 +7,9 @@ const FeaturedProducts = () => {
   const { products, loading, error } = useProducts();
 
   const featuredProducts =
-   products && products?.filter((p) => p.featured).length > 0
-      ? products.filter((p) => p.featured)
-      : products.slice(0, 4);
+    products.filter((p) => p.featured && p.stock > 0).length > 0
+      ? products.filter((p) => p.featured && p.stock > 0)
+      : products.filter((p) => p.stock > 0).slice(0, 4);
 
   return (
     <section className="py-24">
@@ -26,8 +26,8 @@ const FeaturedProducts = () => {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-gray-600">
-            Handcrafted, farm-fresh and naturally processed products
-            made with care for your family.
+            Farm-fresh products made with care for your family.
+            Order easily on WhatsApp.
           </p>
 
         </div>

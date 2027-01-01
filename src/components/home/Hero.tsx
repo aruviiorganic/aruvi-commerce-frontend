@@ -29,7 +29,7 @@ const Hero = () => {
       <div className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-yellow-200/30 blur-3xl" />
 
       <Container>
-        <div className="grid min-h-[90vh] items-center gap-20 lg:grid-cols-2">
+        <div className="grid items-center gap-10 py-14 lg:min-h-[90vh] lg:grid-cols-2 lg:gap-20 lg:py-0">
 
           {/* ================= LEFT ================= */}
 
@@ -47,7 +47,7 @@ const Hero = () => {
 
             <motion.h1
               variants={fadeUpVariants}
-              className="mt-6 text-5xl font-extrabold leading-tight text-gray-900 lg:text-7xl"
+              className="mt-6 whitespace-pre-line text-4xl font-extrabold leading-tight text-gray-900 sm:text-5xl lg:text-7xl"
             >
               {heroContent.title}
             </motion.h1>
@@ -99,7 +99,7 @@ const Hero = () => {
               <div className="flex items-center gap-2 rounded-full bg-white px-5 py-3 shadow">
                 <ShieldCheck className="h-5 w-5 text-green-700" />
                 <span className="text-sm font-medium">
-                  Lab Tested
+                  Made Fresh in Small Batches
                 </span>
               </div>
 
@@ -114,22 +114,30 @@ const Hero = () => {
 
           {/* ================= RIGHT ================= */}
 
-          <div className="relative flex h-[650px] items-center justify-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
+            className="relative flex h-[380px] items-center justify-center sm:h-[480px] lg:h-[650px]"
+          >
 
             {/* Background Glow */}
 
-            <div className="absolute h-[480px] w-[480px] rounded-full bg-gradient-to-r from-green-200/40 to-yellow-200/40 blur-3xl" />
+            <div className="absolute h-72 w-72 rounded-full bg-gradient-to-r from-green-200/40 to-yellow-200/40 blur-3xl sm:h-[480px] sm:w-[480px]" />
 
             {/* Product Shadow */}
 
-            <div className="absolute bottom-10 h-8 w-[360px] rounded-full bg-black/10 blur-xl" />
+            <div className="absolute bottom-10 h-8 w-56 rounded-full bg-black/10 blur-xl sm:w-[360px]" />
 
             {/* Honey */}
 
             <motion.img
               src={honeyImage}
-              alt="Honey"
-              className="absolute top-10 right-14 h-60 drop-shadow-2xl"
+              alt="Hill Harvest Honey jar from Aruvi Organics"
+              width={260}
+              height={282}
+              loading="eager"
+              className="absolute right-4 top-2 h-36 drop-shadow-2xl sm:right-14 sm:top-10 sm:h-60"
               variants={floating}
               animate="animate"
               transition={{
@@ -142,8 +150,12 @@ const Hero = () => {
 
             <motion.img
               src={gheeImage}
-              alt="Bilona Ghee"
-              className="absolute bottom-0 left-6 h-72 -rotate-12 drop-shadow-2xl"
+              alt="Aruvi Organics pure cow ghee jar, made fresh in small batches"
+              width={260}
+              height={312}
+              loading="eager"
+              fetchPriority="high"
+              className="absolute bottom-0 left-2 h-44 -rotate-12 drop-shadow-2xl sm:left-6 sm:h-72"
               variants={floating}
               animate="animate"
               transition={{
@@ -156,8 +168,11 @@ const Hero = () => {
 
             <motion.img
               src={coconutOilImage}
-              alt="Cold Pressed Coconut Oil"
-              className="absolute bottom-0 right-8 h-80 rotate-12 drop-shadow-2xl"
+              alt="Aruvi Organics wood-pressed pure coconut oil bottle"
+              width={277}
+              height={370}
+              loading="eager"
+              className="absolute bottom-0 right-2 h-48 rotate-12 drop-shadow-2xl sm:right-8 sm:h-80"
               variants={floating}
               animate="animate"
               transition={{
@@ -165,7 +180,7 @@ const Hero = () => {
                 delay: 1.6,
               }}
             />
-          </div>
+          </motion.div>
 
         </div>
       </Container>

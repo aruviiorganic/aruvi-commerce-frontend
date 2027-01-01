@@ -14,11 +14,11 @@ const Categories = () => {
             </h2>
 
             <p className="mt-4 text-lg text-gray-600">
-              Crafted with purity. Delivered with care.
+              Pure products, made with care. Order on WhatsApp.
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((category) => (
               <CategoryCard
                 key={category.category}
